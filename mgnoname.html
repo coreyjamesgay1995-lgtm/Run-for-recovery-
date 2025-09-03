@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Run for Recovery</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; padding: 50px; }
+    .box { max-width: 600px; margin: auto; padding: 20px; border-radius: 10px; background: #f9f9f9; }
+    h1 { color: #2c3e50; }
+    a { color: #2980b9; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>🏃 Run for Recovery</h1>
+
+    <!-- 1. Sober Tracker -->
+    <section>
+      <h2>Track Your Sober Date</h2>
+      <p>Enter your sober date:</p>
+      <input type="date" id="soberDate">
+      <button onclick="saveDate()">Save</button>
+      <h3 id="output"></h3>
+    </section>
+
+    <!-- 2. Daily Reflection -->
+    <section>
+      <h2>Daily Reflection</h2>
+      <p><em>This reflection is from Alcoholics Anonymous. Click below to read today’s official passage.</em></p>
+      <a href="https://aa.org/daily-reflections" target="_blank">Read Today's AA Reflection</a>
+      <h4>Your reflection summary:</h4>
+      <p id="summary"></p>
+    </section>
+  </div>
+
+  <script>
+    // — Sober Tracker Code —
+    function saveDate() {
+      const date = document.getElementById("soberDate").value;
+      if (date) {
+        localStorage.setItem("soberDate", date);
+        calculate();
+      }
+    }
+
+    function calculate() {
+      const saved = localStorage.getItem("soberDate");
+      if (saved) {
+        const start = new Date(saved);
+        const now = new Date();
+        const diffDays = Math.floor((now - start) / (1000 * 60 * 60 * 24));
+        document.getElementById("output").innerText =  
+          `You have been sober for ${diffDays} day${diffDays !== 1 ? "s" : ""}.`;
+      }
+    }
+
+    window.onload = calculate;
+
+    // — Reflection Summary Logic —
+    const reflections = [
+      "Recovery is a daily commitment—each small step brings you closer to your goal.",
+      "You are stronger than you think; growth happens one day at a time.",
+      "Each moment of sobriety is a victory. Keep going.",
+      "Connection, courage, and clarity come one day at a time.",
+      "Staying present today is progress. Be proud of yourself."
+    ];
+    const day = new Date().getDate();
+    document.getElementById("summary").innerText =
+      reflections[day % reflections.length];
+  </script>
+</body>
+</html>
